@@ -34,6 +34,7 @@ CHART_NAME_MAP = {
 }
 
 LATEST_CHART_KEYS = ('incidents', 'severity', 'blocked_hits', 'packet_destinations')
+ACCESS_DENIED_MESSAGE = 'Access denied. You are not authorized to use this bot.'
 
 chat_states: dict[str, str] = {}
 
@@ -44,7 +45,7 @@ def send_telegram_message(chat_id: str | int, message: str, reply_markup: dict |
         return True
 
     if not _telegram_config_ready():
-        print('Telegram bot token or chat ID is missing.')
+        print('Telegram bot token is missing.')
         return False
 
     payload = {
@@ -117,7 +118,7 @@ def _send_telegram_file(endpoint: str, file_field: str, chat_id: str | int, file
         return True
 
     if not _telegram_config_ready():
-        print('Telegram bot token or chat ID is missing.')
+        print('Telegram bot token is missing.')
         return False
 
     data = {'chat_id': chat_id}
@@ -173,6 +174,16 @@ def fetch_updates(offset: int | None = None) -> list[dict]:
         return []
 
     return data.get('result', [])
+
+
+def load_allowed_chat_ids() -> set[str]:
+    return set(config.ALLOWED_CHAT_IDS)
+
+
+def is_authorized_chat(chat_id: str | int | None) -> bool:
+    if chat_id is None:
+        return False
+    return str(chat_id).strip() in load_allowed_chat_ids()
 
 
 def load_blocked_ips() -> list[str]:
@@ -513,7 +524,11 @@ def run_bot() -> None:
         return
 
     if not _telegram_config_ready():
-        print('Telegram bot token or chat ID is missing. Check .env.')
+        print('Telegram bot token is missing. Check .env.')
+        return
+
+    if not load_allowed_chat_ids():
+        print('No authorized Telegram chat IDs configured. Set ALLOWED_CHAT_IDS or TELEGRAM_CHAT_ID in .env.')
         return
 
     print('Telegram command bot is running. Press Ctrl+C to stop.')
@@ -529,7 +544,8 @@ def run_bot() -> None:
                 chat_id = chat.get('id')
                 text = message.get('text', '')
 
-                if str(chat_id) != str(config.TELEGRAM_CHAT_ID):
+                if not is_authorized_chat(chat_id):
+                    send_telegram_message(chat_id, ACCESS_DENIED_MESSAGE, reply_markup={'remove_keyboard': True})
                     continue
                 if not text:
                     send_telegram_message(chat_id, 'Send /help to see available commands.')
@@ -916,12 +932,10 @@ def _menu_title(menu: str) -> str:
 
 
 def _telegram_config_ready() -> bool:
-    placeholders = {'your_bot_token_here', 'your_chat_id_here'}
+    placeholders = {'your_bot_token_here'}
     return (
         bool(config.TELEGRAM_BOT_TOKEN)
-        and bool(config.TELEGRAM_CHAT_ID)
         and config.TELEGRAM_BOT_TOKEN not in placeholders
-        and config.TELEGRAM_CHAT_ID not in placeholders
     )
 
 

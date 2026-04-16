@@ -86,6 +86,7 @@ sudo python3 -m app.main
 - Open Telegram and create a bot with BotFather
 - Copy the bot token
 - Get the chat ID for the chat that should receive alerts
+- Add approved Telegram users to `ALLOWED_CHAT_IDS` as comma-separated chat IDs
 - Set `TELEGRAM_ENABLED=true` only when you want Telegram alerts sent
 
 ### 4. Create `.env`
@@ -95,6 +96,7 @@ TELEGRAM_BOT_TOKEN=your_bot_token_here
 TELEGRAM_CHAT_ID=your_chat_id_here
 TELEGRAM_ENABLED=true
 TELEGRAM_COMMANDS_ENABLED=true
+ALLOWED_CHAT_IDS=123456789,987654321
 
 OTX_API_KEY=your_otx_key_here
 ABUSEIPDB_API_KEY=your_abuseipdb_key_here
@@ -174,7 +176,7 @@ Use `sudo` for the Telegram bot only if you want `/start_ir` to perform live pac
 
 ## Telegram Command Bot
 
-The Telegram command bot uses a persistent reply-keyboard interface and simple long polling through the Telegram Bot HTTP API. It only responds to the configured `TELEGRAM_CHAT_ID`.
+The Telegram command bot uses a persistent reply-keyboard interface and simple long polling through the Telegram Bot HTTP API. It only responds to chat IDs listed in `ALLOWED_CHAT_IDS`. The owner `TELEGRAM_CHAT_ID` is also allowed automatically for backward compatibility.
 
 Main menu:
 
@@ -415,7 +417,8 @@ Long-term incident history is maintained in:
 - `quarantine_file` is simulated by writing file paths to `data/quarantined_files.txt`.
 - Telegram alerts are sent only for high or critical incidents.
 - Telegram commands are enabled only when `TELEGRAM_COMMANDS_ENABLED=true`.
-- Telegram commands only respond to the configured `TELEGRAM_CHAT_ID`.
+- Telegram commands only respond to approved chat IDs from `ALLOWED_CHAT_IDS`.
+- Add multiple Telegram users with comma-separated numeric chat IDs, then restart the bot.
 - `/start_ir` calls `run_ir_pipeline()` directly instead of launching a subprocess.
 - JSON remains the main structured incident format; CSV is added for analytics and easier export.
 - Run logs are written inside each timestamped report folder as `ir_engine.log`.

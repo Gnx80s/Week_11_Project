@@ -14,6 +14,16 @@ _BLOCKED_IPS_PATH = Path(_BLOCKED_IPS_PATH_VALUE)
 if not _BLOCKED_IPS_PATH.is_absolute():
     _BLOCKED_IPS_PATH = BASE_DIR / _BLOCKED_IPS_PATH
 
+
+def _parse_chat_ids(value: str) -> set[str]:
+    chat_ids = set()
+    for item in value.split(','):
+        chat_id = item.strip()
+        if chat_id and chat_id.lstrip('-').isdigit():
+            chat_ids.add(chat_id)
+    return chat_ids
+
+
 SUPPORTED_INCIDENT_TYPES = {
     'malicious_ip',
     'brute_force',
@@ -28,6 +38,9 @@ TELEGRAM_ENABLED = os.getenv('TELEGRAM_ENABLED', 'false').lower() == 'true'
 TELEGRAM_BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN', '').strip()
 TELEGRAM_CHAT_ID = os.getenv('TELEGRAM_CHAT_ID', '').strip()
 TELEGRAM_COMMANDS_ENABLED = os.getenv('TELEGRAM_COMMANDS_ENABLED', 'false').lower() == 'true'
+ALLOWED_CHAT_IDS = _parse_chat_ids(os.getenv('ALLOWED_CHAT_IDS', ''))
+if TELEGRAM_CHAT_ID and TELEGRAM_CHAT_ID not in {'your_chat_id_here', 'your_owner_chat_id_here'} and TELEGRAM_CHAT_ID.lstrip('-').isdigit():
+    ALLOWED_CHAT_IDS.add(TELEGRAM_CHAT_ID)
 
 OTX_API_KEY = os.getenv('OTX_API_KEY', '').strip()
 ABUSEIPDB_API_KEY = os.getenv('ABUSEIPDB_API_KEY', '').strip()
