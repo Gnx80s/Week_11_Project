@@ -101,7 +101,12 @@ def _format_csv_value(value: Any) -> str:
 
 def read_lines(path: Path) -> list[str]:
     ensure_file(path)
-    return [line.strip() for line in path.read_text(encoding='utf-8').splitlines() if line.strip()]
+    lines = []
+    for line in path.read_text(encoding='utf-8').splitlines():
+        value = line.strip()
+        if value and not value.startswith('#'):
+            lines.append(value)
+    return lines
 
 
 def append_line(path: Path, text: str) -> None:

@@ -1,5 +1,5 @@
 from app.config import BLOCKED_IPS_FILE, INCIDENT_HISTORY_CSV_FILE, INCIDENT_HISTORY_FILE, QUARANTINED_FILES_FILE
-from app.utils import append_incident_to_csv, append_line, ensure_file, load_json_file, save_json_file
+from app.utils import append_incident_to_csv, append_line, ensure_file, load_json_file, read_lines, save_json_file
 
 
 class Responder:
@@ -37,7 +37,7 @@ class Responder:
             return 'No IP found; block_ip skipped'
 
         ensure_file(BLOCKED_IPS_FILE)
-        existing_ips = {line.strip() for line in BLOCKED_IPS_FILE.read_text(encoding='utf-8').splitlines() if line.strip()}
+        existing_ips = set(read_lines(BLOCKED_IPS_FILE))
         if ip_to_block in existing_ips:
             return f'IP already blocked: {ip_to_block}'
 

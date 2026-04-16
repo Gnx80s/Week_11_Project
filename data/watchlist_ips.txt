@@ -1,2 +1,9 @@
-45.67.89.10
-203.0.113.45
+# Watchlist IP list
+#
+# Add one IPv4 or IPv6 address per line.
+# The IR system turns these entries into local malicious_ip incidents during a run.
+# Use this for suspicious IPs you want the pipeline to investigate.
+#
+# Example:
+# 8.8.8.8
+# 2001:db8::20
