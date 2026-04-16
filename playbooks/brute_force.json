@@ -1,0 +1,10 @@
+{
+  "incident_type": "brute_force",
+  "default_severity": "high",
+  "actions": [
+    "log_incident",
+    "block_ip",
+    "generate_report",
+    "send_telegram"
+  ]
+}

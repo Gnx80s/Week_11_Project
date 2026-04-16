@@ -1,0 +1,14 @@
+# Web Requests for API Fetching, Telegram Alerts, and Telegram Commands
+requests>=2.31.0
+
+# Environment Variable Management
+python-dotenv>=1.0.0
+
+# Data Visualization and Charting
+matplotlib>=3.8.0
+
+# Local Network Connection Monitoring
+psutil>=5.9.0
+
+# Network Packet Manipulation and Sniffing
+scapy>=2.5.0

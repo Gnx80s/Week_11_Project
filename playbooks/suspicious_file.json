@@ -1,0 +1,10 @@
+{
+  "incident_type": "suspicious_file",
+  "default_severity": "high",
+  "actions": [
+    "log_incident",
+    "quarantine_file",
+    "generate_report",
+    "send_telegram"
+  ]
+}

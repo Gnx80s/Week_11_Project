@@ -1,0 +1,10 @@
+{
+  "incident_type": "port_scan",
+  "default_severity": "medium",
+  "actions": [
+    "log_incident",
+    "block_ip",
+    "generate_report",
+    "send_telegram"
+  ]
+}

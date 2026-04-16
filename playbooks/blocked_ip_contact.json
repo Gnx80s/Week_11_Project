@@ -1,0 +1,10 @@
+{
+  "incident_type": "blocked_ip_contact",
+  "default_severity": "high",
+  "actions": [
+    "log_incident",
+    "generate_report",
+    "preserve_evidence",
+    "send_telegram"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "incident_type": "malicious_ip",
+  "default_severity": "critical",
+  "actions": [
+    "log_incident",
+    "block_ip",
+    "preserve_evidence",
+    "generate_report",
+    "send_telegram"
+  ]
+}

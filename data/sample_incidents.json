@@ -1,0 +1,35 @@
+[
+  {
+    "incident_id": "IR-2026-SAMPLE-001",
+    "type": "brute_force",
+    "source_ip": "192.168.1.55",
+    "target": "ssh",
+    "severity": "high",
+    "timestamp": "2026-04-14 11:30:00",
+    "details": "Multiple failed SSH login attempts detected",
+    "source": "manual_test",
+    "status": "new"
+  },
+  {
+    "incident_id": "IR-2026-SAMPLE-002",
+    "type": "port_scan",
+    "source_ip": "10.0.0.24",
+    "target": "web_server",
+    "severity": "medium",
+    "timestamp": "2026-04-14 11:35:00",
+    "details": "Sequential port scan detected against web server",
+    "source": "manual_test",
+    "status": "new"
+  },
+  {
+    "incident_id": "IR-2026-SAMPLE-003",
+    "type": "suspicious_file",
+    "file_path": "/tmp/invoice_payload.exe",
+    "target": "endpoint-laptop-01",
+    "severity": "high",
+    "timestamp": "2026-04-14 11:40:00",
+    "details": "Untrusted executable detected in temporary folder",
+    "source": "manual_test",
+    "status": "new"
+  }
+]
